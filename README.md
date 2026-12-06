@@ -16,7 +16,7 @@ Tiện ích cho trình duyệt giúp lưu bản sao tin nhắn khi chúng xuất
 3. Bật **Developer mode**, chọn **Load unpacked** và trỏ đến thư mục chứa trực tiếp `manifest.json`. Nếu tệp này nằm trong `messenger-local-v2`, hãy chọn thư mục con đó. 
 4. Tải lại tab Facebook hoặc Messenger bằng **Ctrl + R**. Mở một cuộc trò chuyện rồi bấm biểu tượng **Messenger Local → Mở kho tin nhắn**.
 
-Bản 0.3.0 đã được kiểm thử trên Chrome và Opera bằng trang chat mô phỏng. Bạn có thể cài trực tiếp từ mã nguồn mà không cần chạy lệnh build.
+Bản 0.3.0 đã được kiểm thử trên Chrome bằng trang chat mô phỏng. Bạn có thể cài trực tiếp từ mã nguồn mà không cần chạy lệnh build.
 
 ## Sử dụng
 

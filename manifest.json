@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "Messenger Local 0.3 — Facebook & Messenger",
+  "version": "0.3.0",
+  "description": "Lưu bản sao văn bản và ảnh tải được trong chat Facebook/Messenger, chỉ trên máy của bạn.",
+  "minimum_chrome_version": "114",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.fbcdn.net/*",
+    "https://*.fbsbx.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Messenger Local 0.3",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "history.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.messenger.com/*",
+        "https://messenger.com/*",
+        "https://www.facebook.com/*",
+        "https://web.facebook.com/*",
+        "https://facebook.com/*"
+      ],
+      "js": [
+        "emoji.js",
+        "sender.js",
+        "core.js",
+        "image-capture.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.messenger.com/*",
+        "https://messenger.com/*",
+        "https://www.facebook.com/*",
+        "https://web.facebook.com/*",
+        "https://facebook.com/*"
+      ],
+      "js": [
+        "legacy-observer.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    }
+  ],
+  "incognito": "not_allowed",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src https://*.fbcdn.net https://*.fbsbx.com; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'"
+  }
+}

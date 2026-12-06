@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kho tin nhắn · Messenger Local</title>
+  <link rel="stylesheet" href="history.css">
+  <script src="history.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="history.html" aria-label="Messenger Local — trang chủ"><span class="brand-icon" aria-hidden="true">m<span>·</span></span><span>Messenger Local<small>BẢN THỬ NGHIỆM 0.3.0</small></span></a>
+      <div class="sidebar-label">KHO LƯU TRÊN MÁY</div>
+      <nav id="conversations" aria-label="Lọc cuộc trò chuyện"></nav>
+      <div class="sidebar-footer"><span class="local-dot" aria-hidden="true"></span> Chỉ trên trình duyệt này<p>Không gửi lịch sử lên máy chủ.</p></div>
+    </aside>
+    <main>
+      <header class="page-header">
+        <div><p class="eyebrow">BẢN SAO NỘI DUNG ĐÃ QUAN SÁT</p><h1>Kho tin nhắn</h1><p class="subtitle">Những tin nhắn đã lưu, để bạn có thể xem lại.</p></div>
+        <label class="capture-toggle"><input id="enabled" type="checkbox"><span class="switch" aria-hidden="true"></span><span id="enabledLabel">Đang tải…</span></label>
+      </header>
+      <div class="notice"><span class="notice-icon" aria-hidden="true">i</span><p>Giữ Facebook mở với <strong>cửa sổ chat nổi</strong>, hoặc mở cuộc trò chuyện trên Messenger. Chỉ lưu nội dung đọc được <strong>trước khi bị thu hồi</strong>; bảng tin không mở chat thì chưa bảo đảm ghi được tin.</p></div>
+      <div class="archive-settings"><label><input id="saveImages" type="checkbox"> Lưu ảnh tải được về máy</label><span id="imageCount">— ảnh đã lưu</span><span>Tối đa 4 ảnh/tin, mỗi bản lưu ≤ 1 MiB; ảnh lớn được thu nhỏ khi đọc được. Ảnh chưa lưu trước khi thu hồi có thể bị bỏ lỡ.</span></div>
+      <p id="imageHint" class="image-help" hidden>Chưa có ảnh lưu thành công. Giữ ảnh đang hiển thị trong chat và xem chẩn đoán ở biểu tượng tiện ích. Bật tùy chọn này không khôi phục ảnh đã bị thu hồi.</p>
+      <div id="warning" class="warning" role="status" hidden></div>
+      <section class="summary" aria-label="Thống kê kho lưu">
+        <div><span class="stat-value" id="messageCount">—</span><span class="stat-label">tin đã lưu</span></div>
+        <div><span class="stat-value" id="conversationCount">—</span><span class="stat-label">cuộc trò chuyện</span></div>
+        <div><span class="stat-value" id="storageSize">—</span><span class="stat-label">dữ liệu cục bộ</span></div>
+        <div class="summary-actions"><button id="export" class="button secondary" type="button">Xuất JSON</button><button id="clearAll" class="button subtle danger" type="button">Xóa toàn bộ</button></div>
+      </section>
+      <section class="archive" aria-labelledby="archiveTitle">
+        <div class="archive-heading"><div><h2 id="archiveTitle">Tất cả cuộc trò chuyện</h2><p id="identityNote" class="identity-note" hidden></p><p id="resultCount">Đang tải kho lưu…</p></div><button id="deleteConversation" class="button subtle danger" type="button" hidden>Xóa cuộc trò chuyện</button></div>
+        <p class="attribution-help">Emoji dạng ký tự hoặc ảnh có nhãn được lưu cùng văn bản. Người gửi có nhãn <strong>Suy đoán</strong> chưa được xác nhận chắc chắn; sticker và biểu cảm thả vào tin chưa được hỗ trợ.</p>
+        <div class="filters"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Tìm nội dung hoặc người gửi…" aria-label="Tìm nội dung hoặc người gửi"></label><label class="status-filter"><span class="visually-hidden">Trạng thái</span><select id="statusFilter"><option value="all">Mọi trạng thái</option><option value="recalled">Đã thấy dấu hiệu thu hồi</option></select></label></div>
+        <div id="empty" class="empty" hidden><div class="empty-icon" aria-hidden="true">▤</div><h3 id="emptyTitle">Kho lưu đang trống</h3><p id="emptyText">Mở khung chat nổi trên Facebook hoặc cuộc trò chuyện trên Messenger. Kiểm tra trạng thái bằng biểu tượng tiện ích.</p></div>
+        <ol id="messages" class="messages" aria-label="Tin nhắn đã lưu"></ol>
+        <button id="loadMore" class="button secondary load-more" type="button" hidden>Hiển thị thêm</button>
+      </section>
+      <footer class="page-footer">“Đã lưu” nghĩa là extension đã đọc được nội dung. Chỉ gắn nhãn thu hồi khi nhận diện được dấu hiệu rõ ràng; tin biến mất khỏi màn hình chưa đủ để kết luận.</footer>
+    </main>
+  </div>
+  <div id="status" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

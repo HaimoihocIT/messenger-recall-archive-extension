@@ -1,6 +1,6 @@
 # Messenger Local Archive
 
-Tiện ích cho Chrome và Opera giúp lưu bản sao tin nhắn khi chúng xuất hiện trong Facebook hoặc Messenger trên máy tính. Nếu một tin bị thu hồi sau khi tiện ích đã lưu, bạn vẫn có thể xem bản sao trong **Kho tin nhắn**.
+Tiện ích cho trình duyệt giúp lưu bản sao tin nhắn khi chúng xuất hiện trong Facebook hoặc Messenger trên máy tính. Nếu một tin bị thu hồi sau khi tiện ích đã lưu, bạn vẫn có thể xem bản sao trong **Kho tin nhắn**.
 
 ## Tính năng
 
@@ -34,5 +34,5 @@ Gỡ tiện ích sẽ xóa kho cục bộ của bản cài đó. **Xuất JSON**
 
 - Chỉ xem lại được nội dung đã lưu trước khi thu hồi. Nếu tab ngủ, chat chưa mở hoặc ảnh chưa tải xong, tiện ích có thể bỏ lỡ tin.
 - Ảnh được lưu tối đa 1 MiB mỗi bản ảnh và 4 ảnh mỗi tin. Kho có giới hạn 8 MiB. Ảnh lớn có thể được thu nhỏ nếu đọc được.
-- Bản này chưa hỗ trợ sticker, biểu cảm thả vào tin, video hoặc ghi âm.
+- Bản này chưa hỗ trợ sticker, video hoặc ghi âm.
 - Giao diện Facebook/Messenger có thể thay đổi. Một số tin vẫn có thể hiện **Chưa xác định người gửi**.
